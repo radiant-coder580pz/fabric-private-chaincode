@@ -14,6 +14,10 @@ FABRIC_SCRIPTDIR="${FPC_TOP_DIR}/fabric/bin/"
 
 CC_ID=ecc
 # TODO: once issue #86 is fixed, change above to ecc_auction_test
+
+#this is the path that will be used for the docker build of the chaincode enclave
+ENCLAVE_SO_PATH=examples/auction/_build/lib/
+
 CC_VERS=0
 num_rounds=3
 num_clients=10
@@ -22,7 +26,7 @@ auction_test() {
     expect_switcheroo_fail=$1
 
     # install, init, and register (auction) chaincode
-    try ${PEER_CMD} chaincode install -l fpc-c -n ${CC_ID} -v ${CC_VERS} -p github.com/hyperledger-labs/fabric-private-chaincode/ecc/
+    try ${PEER_CMD} chaincode install -l fpc-c -n ${CC_ID} -v ${CC_VERS} -p ${ENCLAVE_SO_PATH}
     sleep 3
 
     # init is special case as it might expectedly fail if switcheroo wasn't done yet ..
