@@ -4,8 +4,12 @@
     "bids": [
 	{
 	    "terId": 1,
-	    "qty": 2,
-	    "price":2000
+	    "qty": 5,
+	    "price":10000
+	},{
+	    "terId": 2,
+	    "qty": 4,
+	    "price":4000
 	}
     ]
 }
