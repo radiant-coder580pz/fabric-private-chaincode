@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# Based on hyperledger/fabric/sampleconfig
+# Based on sampleconfig from github.com/hyperledger/fabric.git tagged with v2.0.1 
 
 ###############################################################################
 #
@@ -539,12 +539,28 @@ chaincode:
     # List of directories to treat as external builders and launchers for
     # chaincode. The external builder detection processing will iterate over the
     # builders in the order specified below.
-    externalBuilders: []
+    # externalBuilders: []
         # - path: /path/to/directory
         #   name: descriptive-builder-name
         #   environmentWhitelist:
         #      - ENVVAR_NAME_TO_PROPAGATE_FROM_PEER
         #      - GOPROXY
+    externalBuilders:
+        # FPC Addition 0: external builder for fpc-c chaincode
+        - path: ../../fabric/externalBuilder
+          name: fpc-c
+          environmentWhitelist:
+              - FPC_HOSTING_MODE
+              - FABRIC_LOGGING_SPEC
+              - ftp_proxy
+              - http_proxy
+              - https_proxy
+              - no_proxy
+              # Notes:
+              # - FPC_HOSTING_MODE will determine whether chaincode is executed
+              #   directly on host or inside a container
+              # - for go builds, we also would have to define HOME and/or GOCACHE
+
 
     # The maximum duration to wait for the chaincode build and install process
     # to complete.
@@ -731,7 +747,7 @@ metrics:
 ###############################################################################
 #
 #    SGX section - includes configuration for the Intel Attestation service
-#    FPC Addition:6
+#    FPC Addition:5
 #
 ###############################################################################
 sgx:
