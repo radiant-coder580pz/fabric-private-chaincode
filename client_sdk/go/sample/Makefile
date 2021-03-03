@@ -6,14 +6,7 @@
 TOP = ../../..
 include $(TOP)/build.mk
 
-CC_ID ?= echo
+SUB_DIRS = cli_app simple
 
-build:
-	$(GO) build
-
-clean:
-	$(GO) clean
-	rm -rf keystore wallet
-
-run:
-	env CC_ID=${CC_ID} $(GO) run .
+all build test clean clobber:
+	$(foreach DIR, $(SUB_DIRS), $(MAKE) -C $(DIR) $@ || exit ;)
