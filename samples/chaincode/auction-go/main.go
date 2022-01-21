@@ -12,8 +12,8 @@ import (
 	"os"
 
 	"github.com/hyperledger/fabric-chaincode-go/shim"
-	"github.com/hyperledger/fabric-private-chaincode/ecc_go/chaincode"
-	auction "github.com/hyperledger/fabric-private-chaincode/samples/chaincode/auction-go/chaincode"
+	fpc "github.com/hyperledger/fabric-private-chaincode/ecc_go/chaincode"
+	"github.com/hyperledger/fabric-private-chaincode/samples/chaincode/auction-go/chaincode"
 )
 
 func main() {
@@ -26,13 +26,13 @@ func main() {
 	addr := os.Getenv("CHAINCODE_SERVER_ADDRESS")
 
 	// create private chaincode
-	privateAuction := chaincode.NewPrivateChaincode(&auction.Auction{})
+	privateChaincode := fpc.NewPrivateChaincode(&chaincode.Auction{})
 
 	// start chaincode as a service
 	server := &shim.ChaincodeServer{
 		CCID:    ccid,
 		Address: addr,
-		CC:      privateAuction,
+		CC:      privateChaincode,
 		TLSProps: shim.TLSProperties{
 			Disabled: true,
 		},
