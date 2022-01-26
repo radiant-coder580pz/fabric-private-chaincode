@@ -10,7 +10,12 @@ all: test
 test:
 	FABRIC_LOGGING_SPEC=fpc=debug:grpc=error:comm.grpc=error:gossip=warning:info go test -v -failfast .
 
+build:
+	make -C $(FPC_PATH)/samples/chaincode/auction-go
+
 docker:
 	docker tag fpc/ercc:main fpc/ercc:latest
 	docker tag fpc/auction:main fpc/auction:latest
-	docker tag fpc/fpc-auction-go:main fpc/fpc-auction-go:latest
+
+clean:
+	rm -rf cmd
